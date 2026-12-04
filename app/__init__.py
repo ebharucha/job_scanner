@@ -1,0 +1,1 @@
+"""Internship matcher application package."""

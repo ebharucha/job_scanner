@@ -1,0 +1,49 @@
+# Secrets: never commit real keys or local env overrides.
+# Keep .env.example as the safe setup template.
+.env
+.env.*
+!.env.example
+
+# Local application state.
+# The uploaded CV, search history, settings, and tracked roles all live
+# inside this SQLite database, so ignoring it also excludes the loaded CV.
+data/*.db
+data/*.db-*
+data/*.sqlite
+data/*.sqlite-*
+*.db
+*.db-shm
+*.db-wal
+*.sqlite
+*.sqlite-shm
+*.sqlite-wal
+
+# Python runtime, packaging, and test artifacts.
+__pycache__/
+*.py[cod]
+*.pyo
+.venv/
+venv/
+env/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+.coverage.*
+htmlcov/
+*.egg-info/
+build/
+dist/
+
+# Logs and temporary files.
+logs/
+*.log
+*.tmp
+.tmp/
+
+# OS and editor state.
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp

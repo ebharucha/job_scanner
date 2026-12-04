@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#f6f7fb" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#0d1220" media="(prefers-color-scheme: dark)" />
+  <title>Internship Matcher</title>
+  <link rel="icon" href="data:," />
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 7h16M4 12h10M4 17h7" />
+            <circle cx="18" cy="16" r="3" />
+          </svg>
+        </span>
+        <div>
+          <h1>Internship Matcher</h1>
+          <p class="subtitle">Live postings, scored against your CV and tracked locally.</p>
+        </div>
+      </div>
+      <div id="health-badge" class="badge badge-muted">Checking configuration…</div>
+    </div>
+  </header>
+
+  <main id="main" class="wrap layout">
+    <aside class="panel setup" aria-label="Setup and search controls">
+      <section class="card">
+        <div class="card-head">
+          <h2><span class="step">01</span> Your CV</h2>
+          <span id="cv-state" class="pill">No CV</span>
+        </div>
+        <div id="cv-status" class="muted">Upload a PDF or DOCX to begin.</div>
+        <label class="button button-secondary file-label" for="cv-file">
+          <span id="cv-button-label">Upload CV</span>
+          <input id="cv-file" name="cv" type="file" accept=".pdf,.docx,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document" aria-describedby="cv-hint" />
+        </label>
+        <p id="cv-hint" class="hint">Stored in SQLite. You can replace it at any time.</p>
+      </section>
+
+      <section class="card">
+        <div class="card-head">
+          <h2><span class="step">02</span> Search Controls</h2>
+        </div>
+        <label class="field-label" for="lookback-range">Maximum Lookback Window</label>
+        <div class="range-row">
+          <input id="lookback-range" name="lookback_range" type="range" min="1" max="30" value="7" />
+          <input id="lookback-number" name="lookback_days" type="number" min="1" max="30" value="7" inputmode="numeric" autocomplete="off" aria-label="Lookback days" />
+          <span class="unit">days</span>
+        </div>
+
+        <label class="field-label" for="keywords">Keyword &amp; Track Filters</label>
+        <input id="keywords" name="keywords" type="text" placeholder="e.g. Financial Services, Technology Services, Data Analytics…" autocomplete="off" spellcheck="false" aria-describedby="keywords-hint" />
+        <p id="keywords-hint" class="hint">Comma-separated. Leave empty to search all tracks, including financial and technology services.</p>
+
+        <button id="run-search" class="button button-primary" type="button">
+          <span class="spinner" aria-hidden="true"></span>
+          <span class="button-label">Run Internship Search</span>
+        </button>
+        <div id="search-status" class="status-box" role="status" aria-live="polite">
+          Ready.
+        </div>
+      </section>
+
+      <section class="card small-card">
+        <h2><span class="step">03</span> How Ranking Works</h2>
+        <ul class="compact-list">
+          <li>Explicit graduation-year mismatches are rejected.</li>
+          <li>Unstated eligibility or unverified dates require rank 8+.</li>
+          <li>New URLs are appended; existing roles are never deleted.</li>
+        </ul>
+      </section>
+    </aside>
+
+    <section class="panel results" aria-label="Matched opportunities">
+      <div class="results-head">
+        <div>
+          <h2>Matched Opportunities</h2>
+          <p id="results-summary" class="muted">No searches yet.</p>
+        </div>
+        <div class="result-controls">
+          <label class="check"><input id="show-hidden" name="show_hidden" type="checkbox" /> Show Not Relevant</label>
+          <label class="check" for="sort-select">Sort
+            <select id="sort-select" name="sort">
+              <option value="rank_desc">Rank: high → low</option>
+              <option value="posted_desc">Newest posted</option>
+            </select>
+          </label>
+        </div>
+      </div>
+
+      <div class="tabs" role="tablist" aria-label="Role categories">
+        <button id="tab-engineering" class="tab active" data-category="engineering" role="tab" aria-selected="true" aria-controls="roles-grid">
+          Engineering Roles <span id="count-engineering" class="tab-count">0</span>
+        </button>
+        <button id="tab-non_engineering" class="tab" data-category="non_engineering" role="tab" aria-selected="false" aria-controls="roles-grid">
+          Non-Engineering Roles <span id="count-non-engineering" class="tab-count">0</span>
+        </button>
+      </div>
+
+      <div id="roles-grid" class="roles-grid" role="tabpanel" aria-labelledby="tab-engineering"></div>
+      <div id="empty-state" class="empty-state">
+        <span class="empty-icon" aria-hidden="true">✦</span>
+        <h3>No roles to show yet</h3>
+        <p>Upload your CV, choose a lookback window, then run a search. Only USA and Singapore roles are highlighted.</p>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="/static/app.js"></script>
+</body>
+</html>
